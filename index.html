@@ -220,11 +220,12 @@ function build(){
 }
 let wake=()=>{};
 /* بدون 3D: صور القطع جنب بعض */
-function plain(){stage.style.cssText+='display:flex;align-items:center;justify-content:center;gap:2%;padding:4% 4% 14%';
+function plain(){stage.style.cssText+='display:flex;align-items:center;justify-content:center;gap:2%;padding:4% 4% 14%'+(innerWidth>=900?';padding-inline-start:calc(27% + 7vw)':'');
  stage.innerHTML=ITEMS.map((t,i)=>`<img src="${t.img}" alt="" data-i="${i}" style="height:${62*t.h}%;max-width:16%;object-fit:contain;cursor:pointer;transition:transform .3s">`).join('');
  api.open=i=>{focus=i;fill(i);root.classList.add('open');stage.querySelectorAll('img').forEach((m,j)=>m.style.transform=j===i?'scale(1.25)':'scale(.9)')};
  api.close=()=>{focus=-1;root.classList.remove('open');stage.querySelectorAll('img').forEach(m=>m.style.transform='')};
- stage.onclick=e=>{const i=e.target.dataset?.i;i==null?api.close():api.open(+i)}}
+ stage.onclick=e=>{const i=e.target.dataset?.i;i==null?api.close():api.open(+i)};
+ stage.onmouseover=e=>{const i=e.target.dataset?.i;if(i!=null&&matchMedia('(hover:hover)').matches&&+i!==focus)api.open(+i)}}
 try{build()}catch(e){console.warn(e);plain()}
 }
 </script>
